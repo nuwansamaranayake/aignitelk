@@ -22,6 +22,7 @@ const mobileItems: NavItem[] = [
   { href: "/products/scanpass", label: "ScanPass" },
   { href: "/products/primepath", label: "PrimePath HR" },
   { href: "/products/kadesavi", label: "Kadesavi" },
+  { href: "/training", label: "AI Training" },
   { href: "/#team", label: "Team" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -57,6 +58,9 @@ export default function SiteNav() {
           </div>
           <Link href="/govihub" className="transition-colors hover:text-lk-maroon">
             GoviHub
+          </Link>
+          <Link href="/training" className="transition-colors hover:text-lk-maroon">
+            AI Training
           </Link>
           <a href="/#team" className="transition-colors hover:text-lk-maroon">
             Team
