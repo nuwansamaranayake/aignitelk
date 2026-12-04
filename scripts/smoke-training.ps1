@@ -14,9 +14,14 @@ function Check([string]$name, [bool]$ok, [string]$detail = '') {
 function Get-Url([string]$path) {
   try { return Invoke-WebRequest -Uri ($base + $path) -UseBasicParsing -TimeoutSec 20 -MaximumRedirection 5 } catch { return $null }
 }
+# Status of one request without following redirects. Invoke-WebRequest -MaximumRedirection 0
+# throws without a response object on Windows PowerShell 5.1, so use HttpWebRequest.
 function Get-Status([string]$path) {
-  try { return [int](Invoke-WebRequest -Uri ($base + $path) -UseBasicParsing -TimeoutSec 20 -MaximumRedirection 0).StatusCode }
-  catch { if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode } return 0 }
+  $req = [Net.HttpWebRequest]::Create($base + $path)
+  $req.AllowAutoRedirect = $false
+  $req.Timeout = 20000
+  try { $r = $req.GetResponse(); $code = [int]$r.StatusCode; $r.Close(); return $code }
+  catch [Net.WebException] { if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode } return 0 }
 }
 
 $homePage = Get-Url '/'
